@@ -43,6 +43,7 @@ final class CountryTest extends TestCase
     public function testIsValidDocumentDelegatesToTheCountryValidator(): void
     {
         $this->assertTrue(Country::DominicanRepublic->isValidDocument('011-0021069-7'));
+        $this->assertTrue(Country::DominicanRepublic->isValidDocument('01100210697'));
         $this->assertFalse(Country::DominicanRepublic->isValidDocument('011-0021069-8'));
     }
 }

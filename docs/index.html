@@ -51,8 +51,9 @@
           <p class="lede">
             Document Validation checks a document against the rules of a supported country.
             Today that country is the Dominican Republic. The official document is the
-            <strong>cédula</strong> (identity and electoral card), accepted as
-            <code>XXX-XXXXXXX-X</code> or as 11 digits.
+            <strong>cédula</strong> (identity and electoral card). Hyphens are
+            optional: a document may be written as <code>XXX-XXXXXXX-X</code>
+            or as 11 digits.
           </p>
           <div class="hero-actions">
             <a class="btn btn-solid" href="#install">Get started</a>
@@ -214,6 +215,12 @@ Country::DominicanRepublic-&gt;isoCode();
         </div>
 
         <h3>When a cédula is valid</h3>
+        <p>
+          Hyphens are optional. If hyphens are present, they are removed from
+          the string and the remaining digits are validated. A value with no
+          hyphens, such as 11 digits, is accepted. The canonical hyphenated
+          form <code>XXX-XXXXXXX-X</code> is accepted.
+        </p>
         <p>After hyphens are removed, a Dominican cédula is valid when:</p>
         <ul class="rule-list">
           <li>it has exactly 11 digits</li>

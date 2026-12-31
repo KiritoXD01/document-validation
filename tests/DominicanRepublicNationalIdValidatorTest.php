@@ -57,10 +57,13 @@ final class DominicanRepublicNationalIdValidatorTest extends TestCase
         yield 'prefix 000 with matching remainder' => ['000-0000000-0'];
         yield 'prefix 000 unformatted' => ['00000000000'];
         yield 'prefix 000 even if the rest looks numeric' => ['000-1234567-0'];
-        yield 'spaces instead of hyphens' => ['011 0021069 8'];
+        yield 'spaces instead of hyphens' => ['011 0021069 7'];
+        yield 'hyphens mixed with spaces' => ['011-0021069-7 '];
         yield 'leading space' => [' 01100210697'];
         yield 'trailing space' => ['01100210697 '];
         yield 'dots as separators' => ['011.0021069.7'];
+        yield 'en dashes instead of hyphens' => ["011\u{2013}0021069\u{2013}7"];
+        yield 'unicode hyphens instead of ASCII hyphens' => ["011\u{2010}0021069\u{2010}7"];
         yield 'plus sign' => ['+01100210697'];
         yield 'trailing newline' => ["01100210697\n"];
         yield 'fullwidth digit' => ["0110021069７"];
@@ -116,6 +119,14 @@ final class DominicanRepublicNationalIdValidatorTest extends TestCase
                 sprintf('Prefix 000 should be rejected for %s', $nationalId),
             );
         }
+    }
+
+    public function testHyphensAreOptionalAndAreRemovedBeforeDigitValidation(): void
+    {
+        $this->assertTrue($this->validator->isValid('01100210697'));
+        $this->assertTrue($this->validator->isValid('011-0021069-7'));
+        $this->assertFalse($this->validator->isValid('011-0021069-8'));
+        $this->assertFalse($this->validator->isValid('01100210698'));
     }
 
     public function testAcceptsGeneratedNumbersWhoseCheckDigitMatches(): void

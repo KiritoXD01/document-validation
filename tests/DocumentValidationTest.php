@@ -25,6 +25,7 @@ final class DocumentValidationTest extends TestCase
     public function testValidateUsesTheCountryValidator(): void
     {
         $this->assertTrue(DocumentValidation::validate(Country::DominicanRepublic, '011-0021069-7'));
+        $this->assertTrue(DocumentValidation::validate(Country::DominicanRepublic, '01100210697'));
         $this->assertFalse(DocumentValidation::validate(Country::DominicanRepublic, '011-0021069-8'));
     }
 }
