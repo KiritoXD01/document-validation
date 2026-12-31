@@ -1,6 +1,6 @@
 {
     "name": "kiritoxd01/document-validation",
-    "description": "PHP Class to wrap ID validation",
+    "description": "PHP library for validating national identity documents",
     "type": "library",
     "license": "MIT",
     "authors": [

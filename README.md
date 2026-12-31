@@ -1,34 +1,51 @@
-# Validación de documentos de identidad en PHP
+# Document Validation
 
-Librería PHP para validar documentos de identidad. Hoy soporta la cédula de identidad y electoral de **República Dominicana**, en formato `XXX-XXXXXXX-X` o como 11 dígitos.
+PHP library for validating national identity documents. The only country supported today is the Dominican Republic. The official document is the **cédula** (identity and electoral card), accepted as `XXX-XXXXXXX-X` or as 11 digits.
 
-El algoritmo de la cédula dominicana se basa en [este gist](https://gist.github.com/raylinanthony/1e1628b652f38cb8ae517f9da39531a2) creado por [Raylin Anthony](https://github.com/raylinanthony).
+The Dominican check-digit algorithm is based on [this gist](https://gist.github.com/raylinanthony/1e1628b652f38cb8ae517f9da39531a2) by [Raylin Anthony](https://github.com/raylinanthony).
 
-## Requisitos
+## Requirements
 
-- PHP 8.4 o superior
+- PHP 8.4 or newer
 - Composer
 
-## Instalación
+## Installation
 
 ```bash
 composer require kiritoxd01/document-validation
 ```
 
-## Uso
+## Public API
 
-La API principal usa el enum `Country`. Para validar un documento:
+| Symbol | Description |
+| --- | --- |
+| `Country` | Backed enum of supported countries. Current case: `Country::DominicanRepublic` (`DO`). |
+| `Country::isoCode()` | ISO 3166-1 alpha-2 code. |
+| `Country::nativeName()` | Official country name. For the Dominican Republic this is `República Dominicana`. |
+| `Country::validator()` | Returns the `DocumentValidator` for that country. |
+| `Country::isValidDocument(string $document)` | Validates a document for that country. |
+| `DocumentValidation::forCountry(Country $country)` | Returns the validator for a country. |
+| `DocumentValidation::validate(Country $country, string $document)` | Validates a document for a country. |
+| `DocumentValidator::country()` | Country handled by the validator. |
+| `DocumentValidator::isValid(string $document)` | Returns `true` when the document is valid. |
+
+Invalid input returns `false`. Validators do not throw for malformed documents.
+
+## Dominican Republic example
 
 ```php
 use KiritoXD01\DocumentValidation\Country;
 use KiritoXD01\DocumentValidation\DocumentValidation;
 
-$cedula = '011-0021069-7';
+$nationalId = '011-0021069-7';
 
-Country::DominicanRepublic->isValidDocument($cedula);
+Country::DominicanRepublic->isValidDocument($nationalId);
 // true
 
-DocumentValidation::for(Country::DominicanRepublic)->isValid($cedula);
+DocumentValidation::validate(Country::DominicanRepublic, $nationalId);
+// true
+
+DocumentValidation::forCountry(Country::DominicanRepublic)->isValid('01100210697');
 // true
 
 Country::DominicanRepublic->nativeName();
@@ -38,16 +55,23 @@ Country::DominicanRepublic->isoCode();
 // DO
 ```
 
-También se acepta la cédula sin guiones (`01100210697`). Los números que no tienen 11 dígitos, que no son numéricos, cuyo dígito verificador no coincide o que empiezan por `000` se consideran inválidos.
+A Dominican cédula is valid when, after hyphens are removed:
 
-`DocumentValidation::validaCedula()` sigue disponible por compatibilidad. La API recomendada es la que usa `Country`.
+- it has exactly 11 digits
+- every character is a digit
+- it does not start with `000`
+- the last digit matches the check digit
 
-## Agregar otro país
+Hyphens may appear in positions other than `XXX-XXXXXXX-X`. Spaces and other separators are rejected.
 
-1. Añade un case en `src/Country.php` con el código ISO 3166-1 alpha-2.
-2. Completa `nativeName()` y `validator()`.
-3. Crea un validador que implemente `DocumentValidator`.
-4. Cubre el nuevo país con tests.
+## Adding a country
+
+1. Add a case to `src/Country.php` with the ISO 3166-1 alpha-2 code.
+2. Complete the `match` arms in `nativeName()` and `validator()`.
+3. Create a validator in `src/Validator/` that implements `DocumentValidator`.
+4. Cover the new country with tests.
+
+No other country is included yet.
 
 ## Tests
 
@@ -56,4 +80,4 @@ composer install
 composer test
 ```
 
-El script `composer test` ejecuta PHPUnit. Los tests viven en `tests/` y cubren la cédula dominicana, incluidos casos límite.
+`composer test` runs PHPUnit. Tests live in `tests/` and cover the Dominican Republic national ID, including edge cases.

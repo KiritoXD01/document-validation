@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace KiritoXD01\DocumentValidation;
 
-use KiritoXD01\DocumentValidation\Validator\DominicanRepublicCedulaValidator;
+use KiritoXD01\DocumentValidation\Validator\DominicanRepublicNationalIdValidator;
 
 /**
- * Países soportados por la librería.
+ * Countries supported by the library.
  *
- * Para agregar un país:
- * 1. Añadir un case con el código ISO 3166-1 alpha-2.
- * 2. Completar nativeName() y validator().
- * 3. Crear el validador correspondiente.
+ * To add a country:
+ * 1. Add a case whose value is the ISO 3166-1 alpha-2 code.
+ * 2. Complete nativeName() and validator().
+ * 3. Create the matching validator.
  */
 enum Country: string
 {
@@ -33,7 +33,7 @@ enum Country: string
     public function validator(): DocumentValidator
     {
         return match ($this) {
-            self::DominicanRepublic => new DominicanRepublicCedulaValidator(),
+            self::DominicanRepublic => new DominicanRepublicNationalIdValidator(),
         };
     }
 

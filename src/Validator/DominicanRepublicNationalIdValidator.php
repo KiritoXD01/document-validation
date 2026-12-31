@@ -8,13 +8,14 @@ use KiritoXD01\DocumentValidation\Country;
 use KiritoXD01\DocumentValidation\DocumentValidator;
 
 /**
- * Valida la cédula de identidad y electoral de República Dominicana.
+ * Validates the Dominican Republic national identity card (cédula).
  *
- * Acepta el número con o sin guiones. Tras quitar los guiones deben quedar
- * 11 dígitos. El último dígito es el verificador del algoritmo de Luhn
- * adaptado (pesos 1 y 2). Los números que empiezan por 000 se rechazan.
+ * Accepts the number with or without hyphens. After hyphens are removed,
+ * the value must be 11 digits. The last digit is the check digit of the
+ * adapted Luhn algorithm (weights 1 and 2). Numbers that start with 000
+ * are rejected.
  */
-final class DominicanRepublicCedulaValidator implements DocumentValidator
+final class DominicanRepublicNationalIdValidator implements DocumentValidator
 {
     private const LENGTH = 11;
     private const REJECTED_PREFIX = '000';

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace KiritoXD01\DocumentValidation\Tests;
 
 use KiritoXD01\DocumentValidation\Country;
-use KiritoXD01\DocumentValidation\Validator\DominicanRepublicCedulaValidator;
+use KiritoXD01\DocumentValidation\Validator\DominicanRepublicNationalIdValidator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
@@ -36,7 +36,7 @@ final class CountryTest extends TestCase
     {
         $validator = Country::DominicanRepublic->validator();
 
-        $this->assertInstanceOf(DominicanRepublicCedulaValidator::class, $validator);
+        $this->assertInstanceOf(DominicanRepublicNationalIdValidator::class, $validator);
         $this->assertSame(Country::DominicanRepublic, $validator->country());
     }
 
