@@ -1,6 +1,6 @@
 # Document Validation
 
-PHP library for validating national identity documents. The only country supported today is the Dominican Republic. The official document is the **cédula** (identity and electoral card), accepted as `XXX-XXXXXXX-X` or as 11 digits.
+PHP library for validating national identity documents. The only country supported today is the Dominican Republic. The official document is the **cédula** (identity and electoral card). Hyphens are optional: a document may be written as `XXX-XXXXXXX-X` or as 11 digits.
 
 The Dominican check-digit algorithm is based on [this gist](https://gist.github.com/raylinanthony/1e1628b652f38cb8ae517f9da39531a2) by [Raylin Anthony](https://github.com/raylinanthony).
 
@@ -56,6 +56,8 @@ Country::DominicanRepublic->nativeName();
 Country::DominicanRepublic->isoCode();
 // DO
 ```
+
+Hyphens are optional. If hyphens are present, they are removed from the string and the remaining digits are validated. A value with no hyphens, such as 11 digits, is accepted. The canonical hyphenated form `XXX-XXXXXXX-X` is accepted.
 
 A Dominican cédula is valid when, after hyphens are removed:
 
