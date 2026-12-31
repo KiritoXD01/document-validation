@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Salvador DUI — Document Validation</title>
+  <meta name="description" content="Validate an El Salvador DUI with Document Validation. Accepted formats, hyphen rules, PHP examples, and valid or invalid values from the tests.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">DV</span>
+        <span class="brand-text">
+          <strong>Document Validation</strong>
+          <span>PHP library</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Documentation">
+        <a href="../">Home</a>
+        <a href="./" aria-current="page">Countries</a>
+        <a href="../#install">Install</a>
+        <a href="../#api">API</a>
+        <a href="../#tests">Tests</a>
+        <a href="../#contributing">Contributing</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="https://github.com/KiritoXD01/document-validation">GitHub</a>
+        <a class="btn btn-solid" href="https://github.com/KiritoXD01/document-validation/releases/tag/v2.0.0">v2.0.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="../">Home</a> · <a href="./">Countries</a> · El Salvador</p>
+        <p class="eyebrow">Country::ElSalvador · SV</p>
+        <h1>El Salvador</h1>
+        <p class="lede">
+          Official country name: <strong>El Salvador</strong>.
+          The official document is the <strong>DUI</strong> (Documento Único de Identidad).
+        </p>
+        <div class="meta-grid">
+          <article class="panel">
+            <p class="card-label">ISO code</p>
+            <p><code>Country::ElSalvador-&gt;isoCode()</code> returns <code>SV</code>.</p>
+          </article>
+          <article class="panel">
+            <p class="card-label">Native name</p>
+            <p><code>Country::ElSalvador-&gt;nativeName()</code> returns <code>El Salvador</code>.</p>
+          </article>
+          <article class="panel">
+            <p class="card-label">Document</p>
+            <p>DUI, 8 body digits and 1 check digit. Invalid input returns <code>false</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Accepted formats</h2>
+        <p>
+          A DUI is accepted as <code>XXXXXXXX-X</code> or as 9 digits.
+          The public form is 8 correlative digits, an optional hyphen, and 1 check digit.
+        </p>
+        <ul class="rule-list">
+          <li><code>00016297-5</code> — hyphenated public form</li>
+          <li><code>000162975</code> — the same number with no hyphen</li>
+        </ul>
+        <p>An 8-digit value, a 10-digit value, or any other length is rejected.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Hyphen rules</h2>
+        <p>
+          The single hyphen in the standard position is optional. When it is
+          present, it is removed before validation. Other hyphen positions,
+          extra hyphens, spaces, and other separators are rejected.
+        </p>
+        <ul class="rule-list">
+          <li><code>00016297-5</code> is accepted</li>
+          <li><code>000162975</code> is accepted</li>
+          <li><code>0001-62975</code> is rejected: the hyphen is not between the body and the check digit</li>
+          <li><code>00016297--5</code> is rejected: extra hyphen</li>
+          <li><code>-000162975</code> and <code>000162975-</code> are rejected: leading or trailing hyphen</li>
+          <li><code>00016297 5</code> is rejected: space instead of a hyphen</li>
+        </ul>
+        <p>
+          This rule is stricter than the Dominican cédula, which strips every
+          ASCII hyphen before checking the remaining digits.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>When a DUI is valid</h2>
+        <p>An El Salvador DUI is valid when:</p>
+        <ul class="rule-list">
+          <li>it is 9 digits, or 8 digits, a hyphen, and 1 digit</li>
+          <li>the last digit matches the check digit of the first 8 digits</li>
+        </ul>
+        <p>
+          The 8 body digits are weighted <code>9, 8, 7, 6, 5, 4, 3, 2</code>
+          from left to right. The check digit is
+          <code>(10 - (sum % 10)) % 10</code>.
+        </p>
+        <p>
+          The DUI check-digit rule is the widely used community modulo-10
+          algorithm documented in
+          <a href="https://gist.github.com/gmelendezcr/3609421">this gist</a>
+          by <a href="https://github.com/gmelendezcr">gmelendezcr</a>,
+          which corrects the earlier
+          <a href="https://gist.github.com/jrmoran/1321329">jrmoran gist</a>
+          so that a check digit of 0 is accepted. The same weights appear in
+          the <a href="https://github.com/avalon-tech/idsv-js">idsv-js</a>
+          source. RNPN does not publish the formula as an official specification.
+        </p>
+        <p>
+          Leading zeros are kept. Values such as <code>00000000-0</code> and
+          <code>00000005-0</code> are valid when the check digit matches.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>PHP examples</h2>
+        <p class="section-intro">
+          These examples use the current public API. The same result is returned
+          by <code>Country::isValidDocument</code>,
+          <code>DocumentValidation::validate</code>, and the validator from
+          <code>DocumentValidation::forCountry</code>.
+        </p>
+        <div class="code-block">
+          <div class="code-toolbar">
+            <button class="copy-btn" type="button" data-copy="&lt;?php
+
+use KiritoXD01\DocumentValidation\Country;
+use KiritoXD01\DocumentValidation\DocumentValidation;
+
+$dui = '00016297-5';
+
+Country::ElSalvador-&gt;isValidDocument($dui);
+// true
+
+DocumentValidation::validate(Country::ElSalvador, $dui);
+// true
+
+DocumentValidation::forCountry(Country::ElSalvador)-&gt;isValid('000162975');
+// true
+
+Country::ElSalvador-&gt;nativeName();
+// El Salvador
+
+Country::ElSalvador-&gt;isoCode();
+// SV">Copy</button>
+          </div>
+          <pre><code>&lt;?php
+
+use KiritoXD01\DocumentValidation\Country;
+use KiritoXD01\DocumentValidation\DocumentValidation;
+
+$dui = '00016297-5';
+
+Country::ElSalvador-&gt;isValidDocument($dui);
+// true
+
+DocumentValidation::validate(Country::ElSalvador, $dui);
+// true
+
+DocumentValidation::forCountry(Country::ElSalvador)-&gt;isValid('000162975');
+// true
+
+Country::ElSalvador-&gt;nativeName();
+// El Salvador
+
+Country::ElSalvador-&gt;isoCode();
+// SV</code></pre>
+        </div>
+        <p>
+          An invalid check digit returns <code>false</code>:
+        </p>
+        <div class="code-block code-block-lg">
+          <pre><code>Country::ElSalvador-&gt;isValidDocument('00016297-6');
+// false
+
+DocumentValidation::validate(Country::ElSalvador, '000162976');
+// false</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Valid and invalid examples</h2>
+        <p class="section-intro">
+          These values match <code>tests/ElSalvadorDuiValidatorTest.php</code>.
+          Valid documents return <code>true</code>. Invalid documents return <code>false</code>.
+        </p>
+        <div class="example-split">
+          <div>
+            <h3>Valid</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Document</th>
+                    <th scope="col">Why it is accepted</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>00016297-5</code></td>
+                    <td>Hyphenated community gist example</td>
+                  </tr>
+                  <tr>
+                    <td><code>000162975</code></td>
+                    <td>The same number with no hyphen</td>
+                  </tr>
+                  <tr>
+                    <td><code>00288312-9</code></td>
+                    <td>Hyphenated open-data example</td>
+                  </tr>
+                  <tr>
+                    <td><code>002883129</code></td>
+                    <td>Open-data example with no hyphen</td>
+                  </tr>
+                  <tr>
+                    <td><code>12345678-4</code></td>
+                    <td>Calculator sample with a hyphen</td>
+                  </tr>
+                  <tr>
+                    <td><code>123456784</code></td>
+                    <td>Calculator sample with no hyphen</td>
+                  </tr>
+                  <tr>
+                    <td><code>01234567-8</code></td>
+                    <td>Calculator sample with a leading zero</td>
+                  </tr>
+                  <tr>
+                    <td><code>012345678</code></td>
+                    <td>The same sample with no hyphen</td>
+                  </tr>
+                  <tr>
+                    <td><code>00000005-0</code></td>
+                    <td>Constructed value whose check digit is 0</td>
+                  </tr>
+                  <tr>
+                    <td><code>000000050</code></td>
+                    <td>Check digit 0 with no hyphen</td>
+                  </tr>
+                  <tr>
+                    <td><code>00000000-0</code></td>
+                    <td>All zeros, hyphenated</td>
+                  </tr>
+                  <tr>
+                    <td><code>000000000</code></td>
+                    <td>All zeros, no hyphen</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Invalid</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Document</th>
+                    <th scope="col">Why it is rejected</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>00016297-6</code></td>
+                    <td>Wrong check digit</td>
+                  </tr>
+                  <tr>
+                    <td><code>000162976</code></td>
+                    <td>Wrong check digit, no hyphen</td>
+                  </tr>
+                  <tr>
+                    <td><code>00288312-8</code></td>
+                    <td>Open-data example with the wrong check digit</td>
+                  </tr>
+                  <tr>
+                    <td><code>12345678-1</code></td>
+                    <td>Gist invalid sample</td>
+                  </tr>
+                  <tr>
+                    <td><code>12345678</code></td>
+                    <td>Too short: 8 digits</td>
+                  </tr>
+                  <tr>
+                    <td><code>0001629750</code></td>
+                    <td>10 digits</td>
+                  </tr>
+                  <tr>
+                    <td><code>0001-62975</code></td>
+                    <td>Hyphen in the wrong position</td>
+                  </tr>
+                  <tr>
+                    <td><code>00016297--5</code></td>
+                    <td>Double hyphen</td>
+                  </tr>
+                  <tr>
+                    <td><code>00016297 5</code></td>
+                    <td>Spaces instead of a hyphen</td>
+                  </tr>
+                  <tr>
+                    <td><code>00016297.5</code></td>
+                    <td>Dots as separators</td>
+                  </tr>
+                  <tr>
+                    <td><code>a00162975</code></td>
+                    <td>Letter in the body</td>
+                  </tr>
+                  <tr>
+                    <td><code>00016297-50</code></td>
+                    <td>Hyphenated value plus an extra digit</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p>
+          The tests also reject an empty string, a trailing hyphen after 8 digits
+          with no check digit, leading or trailing spaces, a trailing newline,
+          a plus sign, fullwidth digits, letters only, and a value made only of hyphens.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap pager">
+        <a class="btn btn-ghost" href="./">All countries</a>
+        <a class="btn btn-solid" href="../">Back to home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Document Validation · MIT · PHP 8.4+</p>
+      <p>
+        <a href="../">Home</a>
+        ·
+        <a href="./">Countries</a>
+        ·
+        <a href="https://github.com/KiritoXD01/document-validation">Repository</a>
+        ·
+        <a href="https://github.com/KiritoXD01/document-validation/blob/master/README.md">README</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

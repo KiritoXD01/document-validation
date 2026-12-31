@@ -26,6 +26,7 @@
       </button>
 
       <nav id="site-nav" class="site-nav" aria-label="Documentation">
+        <a href="countries/">Countries</a>
         <a href="#install">Install</a>
         <a href="#api">API</a>
         <a href="#example">Examples</a>
@@ -57,6 +58,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-solid" href="#install">Get started</a>
+            <a class="btn btn-ghost" href="countries/">Browse countries</a>
             <a class="btn btn-ghost" href="https://github.com/KiritoXD01/document-validation">View the repository</a>
             <a class="btn btn-ghost" href="https://github.com/KiritoXD01/document-validation/releases/tag/v2.0.0">Read the v2.0.0 release</a>
           </div>
@@ -94,7 +96,7 @@
           </article>
           <article class="panel">
             <h3>Two countries today</h3>
-            <p>The Dominican Republic and El Salvador are included. New countries are added through the <code>Country</code> enum, not a second public entry point.</p>
+            <p>The Dominican Republic and El Salvador are included. See the <a href="countries/">countries index</a> for each document. New countries are added through the <code>Country</code> enum, not a second public entry point.</p>
           </article>
         </div>
       </div>
@@ -181,10 +183,37 @@
       </div>
     </section>
 
+    <section id="countries" class="section">
+      <div class="wrap">
+        <h2>Countries</h2>
+        <p class="section-intro">
+          Each supported country has its own documentation page with formats,
+          hyphen rules, PHP examples, and values from the tests.
+        </p>
+        <div class="country-grid">
+          <a class="panel country-card" href="countries/dominican-republic.html">
+            <p class="card-label">DO · Country::DominicanRepublic</p>
+            <h3>Dominican Republic</h3>
+            <p>República Dominicana · cédula</p>
+            <span class="card-link">Open Dominican Republic documentation</span>
+          </a>
+          <a class="panel country-card" href="countries/el-salvador.html">
+            <p class="card-label">SV · Country::ElSalvador</p>
+            <h3>El Salvador</h3>
+            <p>El Salvador · DUI</p>
+            <span class="card-link">Open El Salvador documentation</span>
+          </a>
+        </div>
+        <p><a href="countries/">See every available country</a>.</p>
+      </div>
+    </section>
+
     <section id="example" class="section section-alt">
       <div class="wrap">
         <h2>Dominican Republic example</h2>
         <p class="section-intro">
+          Full documentation:
+          <a href="countries/dominican-republic.html">Dominican Republic cédula</a>.
           The check-digit algorithm is based on
           <a href="https://gist.github.com/raylinanthony/1e1628b652f38cb8ae517f9da39531a2">this gist</a>
           by <a href="https://github.com/raylinanthony">Raylin Anthony</a>.
@@ -236,6 +265,8 @@ Country::DominicanRepublic-&gt;isoCode();
       <div class="wrap">
         <h2>El Salvador example</h2>
         <p class="section-intro">
+          Full documentation:
+          <a href="countries/el-salvador.html">El Salvador DUI</a>.
           The DUI check-digit rule is the widely used community modulo-10
           algorithm documented in
           <a href="https://gist.github.com/gmelendezcr/3609421">this gist</a>
@@ -345,7 +376,7 @@ composer test</code></pre>
             <span>Add tests for valid documents, invalid documents, and malformed input.</span>
           </li>
         </ol>
-        <p>The Dominican Republic and El Salvador are included today.</p>
+        <p>The Dominican Republic and El Salvador are included today. Their documentation lives on the <a href="countries/">countries</a> pages.</p>
       </div>
     </section>
 
@@ -414,6 +445,8 @@ SOFTWARE.</code></pre>
     <div class="wrap footer-inner">
       <p>Document Validation · MIT · PHP 8.4+</p>
       <p>
+        <a href="countries/">Countries</a>
+        ·
         <a href="https://github.com/KiritoXD01/document-validation">Repository</a>
         ·
         <a href="https://github.com/KiritoXD01/document-validation/releases/tag/v2.0.0">v2.0.0 release</a>
