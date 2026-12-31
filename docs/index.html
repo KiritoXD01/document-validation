@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Validation — PHP library for national identity documents</title>
+  <meta name="description" content="PHP 8.4 library for validating national identity documents. Install with Composer, validate a Dominican cédula, run tests, and add a country.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">DV</span>
+        <span class="brand-text">
+          <strong>Document Validation</strong>
+          <span>PHP library</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Documentation">
+        <a href="#install">Install</a>
+        <a href="#api">API</a>
+        <a href="#example">Example</a>
+        <a href="#tests">Tests</a>
+        <a href="#add-country">Add a country</a>
+        <a href="#contributing">Contributing</a>
+        <a href="#license">License</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="https://github.com/KiritoXD01/document-validation">GitHub</a>
+        <a class="btn btn-solid" href="https://github.com/KiritoXD01/document-validation/releases/tag/v2.0.0">v2.0.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">MIT licensed · PHP 8.4 or newer</p>
+          <h1>Validate national identity documents in PHP.</h1>
+          <p class="lede">
+            Document Validation checks a document against the rules of a supported country.
+            Today that country is the Dominican Republic. The official document is the
+            <strong>cédula</strong> (identity and electoral card), accepted as
+            <code>XXX-XXXXXXX-X</code> or as 11 digits.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#install">Get started</a>
+            <a class="btn btn-ghost" href="https://github.com/KiritoXD01/document-validation">View the repository</a>
+            <a class="btn btn-ghost" href="https://github.com/KiritoXD01/document-validation/releases/tag/v2.0.0">Read the v2.0.0 release</a>
+          </div>
+          <ul class="hero-meta">
+            <li>Composer: <code>kiritoxd01/document-validation</code></li>
+            <li>Current country: <code>Country::DominicanRepublic</code></li>
+            <li>Invalid input returns <code>false</code></li>
+          </ul>
+        </div>
+
+        <aside class="hero-card" aria-label="Install command">
+          <p class="card-label">Install</p>
+          <div class="code-block">
+            <div class="code-toolbar">
+              <button class="copy-btn" type="button" data-copy="composer require kiritoxd01/document-validation">Copy</button>
+            </div>
+            <pre><code>composer require kiritoxd01/document-validation</code></pre>
+          </div>
+          <p class="card-note">Requires PHP 8.4+ and Composer. Version 2.0.0 is not compatible with 1.x.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="requirements" class="section">
+      <div class="wrap">
+        <h2>Requirements</h2>
+        <div class="req-grid">
+          <article class="panel">
+            <h3>PHP 8.4 or newer</h3>
+            <p>The library uses current PHP features, including backed enums. PHP 7.x and 8.0–8.3 are not supported.</p>
+          </article>
+          <article class="panel">
+            <h3>Composer</h3>
+            <p>Install the package from Packagist. The library itself has no runtime dependencies beyond PHP.</p>
+          </article>
+          <article class="panel">
+            <h3>One country today</h3>
+            <p>Only the Dominican Republic is included. New countries are added through the <code>Country</code> enum, not a second public entry point.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section section-alt">
+      <div class="wrap split">
+        <div>
+          <h2>Installation</h2>
+          <p>Add the package to a PHP 8.4 project:</p>
+          <div class="code-block">
+            <div class="code-toolbar">
+              <button class="copy-btn" type="button" data-copy="composer require kiritoxd01/document-validation">Copy</button>
+            </div>
+            <pre><code>composer require kiritoxd01/document-validation</code></pre>
+          </div>
+          <p>Classes live under the <code>KiritoXD01\DocumentValidation</code> namespace and load through Composer PSR-4 autoloading.</p>
+        </div>
+        <div>
+          <h2>Usage</h2>
+          <p>
+            Call <code>DocumentValidation::validate</code> with a country and a document string.
+            You can also obtain a validator with <code>DocumentValidation::forCountry</code>
+            or validate through the enum case itself.
+          </p>
+          <p>Malformed documents return <code>false</code>. Validators do not throw for bad input.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="section">
+      <div class="wrap">
+        <h2>Public API</h2>
+        <p class="section-intro">These are the public symbols. Everything else is an implementation detail.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Symbol</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Country</code></td>
+                <td>Backed enum of supported countries. Current case: <code>Country::DominicanRepublic</code> (<code>DO</code>).</td>
+              </tr>
+              <tr>
+                <td><code>Country::isoCode()</code></td>
+                <td>ISO 3166-1 alpha-2 code.</td>
+              </tr>
+              <tr>
+                <td><code>Country::nativeName()</code></td>
+                <td>Official country name. For the Dominican Republic this is <code>República Dominicana</code>.</td>
+              </tr>
+              <tr>
+                <td><code>Country::validator()</code></td>
+                <td>Returns the <code>DocumentValidator</code> for that country.</td>
+              </tr>
+              <tr>
+                <td><code>Country::isValidDocument(string $document)</code></td>
+                <td>Validates a document for that country.</td>
+              </tr>
+              <tr>
+                <td><code>DocumentValidation::forCountry(Country $country)</code></td>
+                <td>Returns the validator for a country.</td>
+              </tr>
+              <tr>
+                <td><code>DocumentValidation::validate(Country $country, string $document)</code></td>
+                <td>Validates a document for a country.</td>
+              </tr>
+              <tr>
+                <td><code>DocumentValidator::country()</code></td>
+                <td>Country handled by the validator.</td>
+              </tr>
+              <tr>
+                <td><code>DocumentValidator::isValid(string $document)</code></td>
+                <td>Returns <code>true</code> when the document is valid.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="example" class="section section-alt">
+      <div class="wrap">
+        <h2>Dominican Republic example</h2>
+        <p class="section-intro">
+          The check-digit algorithm is based on
+          <a href="https://gist.github.com/raylinanthony/1e1628b652f38cb8ae517f9da39531a2">this gist</a>
+          by <a href="https://github.com/raylinanthony">Raylin Anthony</a>.
+        </p>
+
+        <div class="code-block code-block-lg">
+          <pre><code>&lt;?php
+
+use KiritoXD01\DocumentValidation\Country;
+use KiritoXD01\DocumentValidation\DocumentValidation;
+
+$nationalId = '011-0021069-7';
+
+Country::DominicanRepublic-&gt;isValidDocument($nationalId);
+// true
+
+DocumentValidation::validate(Country::DominicanRepublic, $nationalId);
+// true
+
+DocumentValidation::forCountry(Country::DominicanRepublic)-&gt;isValid('01100210697');
+// true
+
+Country::DominicanRepublic-&gt;nativeName();
+// República Dominicana
+
+Country::DominicanRepublic-&gt;isoCode();
+// DO</code></pre>
+        </div>
+
+        <h3>When a cédula is valid</h3>
+        <p>After hyphens are removed, a Dominican cédula is valid when:</p>
+        <ul class="rule-list">
+          <li>it has exactly 11 digits</li>
+          <li>every character is a digit</li>
+          <li>it does not start with <code>000</code></li>
+          <li>the last digit matches the check digit</li>
+        </ul>
+        <p>Hyphens may appear in positions other than <code>XXX-XXXXXXX-X</code>. Spaces and other separators are rejected.</p>
+      </div>
+    </section>
+
+    <section id="tests" class="section">
+      <div class="wrap split">
+        <div>
+          <h2>Tests</h2>
+          <p>Clone the repository, install dependencies, and run PHPUnit:</p>
+          <div class="code-block">
+            <div class="code-toolbar">
+              <button class="copy-btn" type="button" data-copy="git clone https://github.com/KiritoXD01/document-validation.git
+cd document-validation
+composer install
+composer test">Copy</button>
+            </div>
+            <pre><code>git clone https://github.com/KiritoXD01/document-validation.git
+cd document-validation
+composer install
+composer test</code></pre>
+          </div>
+        </div>
+        <div>
+          <h3>What the suite covers</h3>
+          <p>
+            <code>composer test</code> runs PHPUnit. Tests live in <code>tests/</code>
+            and cover the Dominican Republic national ID, including edge cases.
+          </p>
+          <p>
+            Any change that affects validation behavior needs tests.
+            Malformed documents must return <code>false</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="add-country" class="section section-alt">
+      <div class="wrap">
+        <h2>Adding a country</h2>
+        <p class="section-intro">New countries follow the existing <code>Country</code> enum pattern. Do not add a country through a second public entry point or by bypassing <code>Country</code>.</p>
+        <ol class="steps">
+          <li>
+            <strong>Add a case</strong>
+            <span>Add a case to <code>src/Country.php</code> with the ISO 3166-1 alpha-2 code.</span>
+          </li>
+          <li>
+            <strong>Complete the match arms</strong>
+            <span>Update <code>nativeName()</code> and <code>validator()</code>.</span>
+          </li>
+          <li>
+            <strong>Create a validator</strong>
+            <span>Add a class in <code>src/Validator/</code> that implements <code>DocumentValidator</code>.</span>
+          </li>
+          <li>
+            <strong>Cover it with tests</strong>
+            <span>Add tests for valid documents, invalid documents, and malformed input.</span>
+          </li>
+        </ol>
+        <p>No other country is included yet.</p>
+      </div>
+    </section>
+
+    <section id="contributing" class="section">
+      <div class="wrap split">
+        <div>
+          <h2>Contributing</h2>
+          <p>Public docs, comments, and the API stay in English. See <a href="https://github.com/KiritoXD01/document-validation/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> for the full guide.</p>
+          <ol class="plain-list">
+            <li>Open an issue first if the change is large or you want to discuss the approach.</li>
+            <li>Create a branch from <code>master</code>.</li>
+            <li>Keep the change focused. Update the README when the public API or supported countries change.</li>
+            <li>Run <code>composer test</code> and make sure it passes.</li>
+            <li>Open a pull request against <code>master</code> that describes what changed and why.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Coding expectations</h3>
+          <ul class="plain-list">
+            <li>Use <code>declare(strict_types=1);</code> at the top of each PHP file.</li>
+            <li>Put library code under <code>KiritoXD01\DocumentValidation</code> in <code>src/</code>.</li>
+            <li>Put tests in <code>tests/</code> under <code>KiritoXD01\DocumentValidation\Tests</code>.</li>
+            <li>Keep classes <code>final</code> unless there is a reason not to.</li>
+            <li>Validators implement <code>DocumentValidator</code> and live in <code>src/Validator/</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="license" class="section section-alt">
+      <div class="wrap">
+        <h2>License</h2>
+        <p>
+          This library is released under the
+          <a href="https://github.com/KiritoXD01/document-validation/blob/master/LICENSE">MIT License</a>.
+          Copyright (c) 2026 KiritoXD01.
+        </p>
+        <div class="code-block code-block-lg">
+          <pre><code>MIT License
+
+Copyright (c) 2026 KiritoXD01
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Document Validation · MIT · PHP 8.4+</p>
+      <p>
+        <a href="https://github.com/KiritoXD01/document-validation">Repository</a>
+        ·
+        <a href="https://github.com/KiritoXD01/document-validation/releases/tag/v2.0.0">v2.0.0 release</a>
+        ·
+        <a href="https://github.com/KiritoXD01/document-validation/blob/master/README.md">README</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
