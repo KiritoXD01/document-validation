@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dominican Republic cédula — Document Validation</title>
+  <meta name="description" content="Validate a Dominican Republic cédula with Document Validation. Accepted formats, hyphen rules, PHP examples, and valid or invalid values from the tests.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">DV</span>
+        <span class="brand-text">
+          <strong>Document Validation</strong>
+          <span>PHP library</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Documentation">
+        <a href="../">Home</a>
+        <a href="./">Countries</a>
+        <a href="dominican-republic.html" aria-current="page">Dominican Republic</a>
+        <a href="el-salvador.html">El Salvador</a>
+        <a href="../#api">API</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="https://github.com/KiritoXD01/document-validation">GitHub</a>
+        <a class="btn btn-solid" href="https://github.com/KiritoXD01/document-validation/releases/tag/v2.0.0">v2.0.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="../">Home</a> · <a href="./">Countries</a> · Dominican Republic</p>
+        <p class="eyebrow">Country::DominicanRepublic · DO</p>
+        <h1>Dominican Republic</h1>
+        <p class="lede">
+          Official country name: <strong>República Dominicana</strong>.
+          The official document is the <strong>cédula</strong> (identity and electoral card).
+        </p>
+        <div class="meta-grid">
+          <article class="panel">
+            <p class="card-label">ISO code</p>
+            <p><code>Country::DominicanRepublic-&gt;isoCode()</code> returns <code>DO</code>.</p>
+          </article>
+          <article class="panel">
+            <p class="card-label">Native name</p>
+            <p><code>Country::DominicanRepublic-&gt;nativeName()</code> returns <code>República Dominicana</code>.</p>
+          </article>
+          <article class="panel">
+            <p class="card-label">Document</p>
+            <p>Cédula, 11 digits after hyphens are removed. Invalid input returns <code>false</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Accepted formats</h2>
+        <p>
+          A cédula may be written in the canonical hyphenated form
+          <code>XXX-XXXXXXX-X</code> or as 11 digits with no separators.
+        </p>
+        <ul class="rule-list">
+          <li><code>011-0021069-7</code> — canonical hyphenated form</li>
+          <li><code>01100210697</code> — the same number with no hyphens</li>
+        </ul>
+        <p>Spaces, dots, Unicode dashes, and other separators are rejected.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Hyphen rules</h2>
+        <p>
+          Hyphens are optional. If hyphens are present, they are removed from the
+          string and the remaining digits are validated. A value with no hyphens,
+          such as 11 digits, is accepted. The canonical hyphenated form
+          <code>XXX-XXXXXXX-X</code> is accepted.
+        </p>
+        <p>
+          Hyphens may appear in positions other than <code>XXX-XXXXXXX-X</code>.
+          After every ASCII hyphen is removed, the remaining value must still be
+          11 digits. Examples from the tests that stay valid:
+        </p>
+        <ul class="rule-list">
+          <li><code>0-1100210697</code></li>
+          <li><code>011--0021069-7</code></li>
+          <li><code>01100210697-</code></li>
+          <li><code>--01100210697</code></li>
+          <li><code>0110021069-7</code></li>
+          <li><code>011-00210697</code></li>
+        </ul>
+        <p>
+          Only the ASCII hyphen <code>-</code> is stripped. En dashes, Unicode
+          hyphens, spaces, and mixed separators are not treated as hyphens.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>When a cédula is valid</h2>
+        <p>After hyphens are removed, a Dominican cédula is valid when:</p>
+        <ul class="rule-list">
+          <li>it has exactly 11 digits</li>
+          <li>every character is a digit</li>
+          <li>it does not start with <code>000</code></li>
+          <li>the last digit matches the check digit</li>
+        </ul>
+        <p>
+          The check-digit algorithm is based on
+          <a href="https://gist.github.com/raylinanthony/1e1628b652f38cb8ae517f9da39531a2">this gist</a>
+          by <a href="https://github.com/raylinanthony">Raylin Anthony</a>.
+          The first 10 digits are weighted <code>1</code> and <code>2</code>
+          alternately. If a product is greater than 9, its digits are added.
+          The check digit is <code>(10 - (sum % 10)) % 10</code>.
+        </p>
+        <p>A prefix of <code>000</code> is rejected even when the check digit would otherwise match.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>PHP examples</h2>
+        <p class="section-intro">
+          These examples use the current public API. The same result is returned
+          by <code>Country::isValidDocument</code>,
+          <code>DocumentValidation::validate</code>, and the validator from
+          <code>DocumentValidation::forCountry</code>.
+        </p>
+        <div class="code-block">
+          <div class="code-toolbar">
+            <button class="copy-btn" type="button" data-copy="&lt;?php
+
+use KiritoXD01\DocumentValidation\Country;
+use KiritoXD01\DocumentValidation\DocumentValidation;
+
+$nationalId = '011-0021069-7';
+
+Country::DominicanRepublic-&gt;isValidDocument($nationalId);
+// true
+
+DocumentValidation::validate(Country::DominicanRepublic, $nationalId);
+// true
+
+DocumentValidation::forCountry(Country::DominicanRepublic)-&gt;isValid('01100210697');
+// true
+
+Country::DominicanRepublic-&gt;nativeName();
+// República Dominicana
+
+Country::DominicanRepublic-&gt;isoCode();
+// DO">Copy</button>
+          </div>
+          <pre><code>&lt;?php
+
+use KiritoXD01\DocumentValidation\Country;
+use KiritoXD01\DocumentValidation\DocumentValidation;
+
+$nationalId = '011-0021069-7';
+
+Country::DominicanRepublic-&gt;isValidDocument($nationalId);
+// true
+
+DocumentValidation::validate(Country::DominicanRepublic, $nationalId);
+// true
+
+DocumentValidation::forCountry(Country::DominicanRepublic)-&gt;isValid('01100210697');
+// true
+
+Country::DominicanRepublic-&gt;nativeName();
+// República Dominicana
+
+Country::DominicanRepublic-&gt;isoCode();
+// DO</code></pre>
+        </div>
+        <p>
+          An invalid check digit returns <code>false</code>:
+        </p>
+        <div class="code-block code-block-lg">
+          <pre><code>Country::DominicanRepublic-&gt;isValidDocument('011-0021069-8');
+// false
+
+DocumentValidation::validate(Country::DominicanRepublic, '01100210698');
+// false</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Valid and invalid examples</h2>
+        <p class="section-intro">
+          These values match <code>tests/DominicanRepublicNationalIdValidatorTest.php</code>.
+          Valid documents return <code>true</code>. Invalid documents return <code>false</code>.
+        </p>
+        <div class="example-split">
+          <div>
+            <h3>Valid</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Document</th>
+                    <th scope="col">Why it is accepted</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>011-0021069-7</code></td>
+                    <td>Canonical form with a matching check digit</td>
+                  </tr>
+                  <tr>
+                    <td><code>01100210697</code></td>
+                    <td>The same number with no hyphens</td>
+                  </tr>
+                  <tr>
+                    <td><code>001-0000000-9</code></td>
+                    <td>Prefix <code>001</code> is allowed</td>
+                  </tr>
+                  <tr>
+                    <td><code>00100000009</code></td>
+                    <td>Prefix <code>001</code> without hyphens</td>
+                  </tr>
+                  <tr>
+                    <td><code>402-1234567-8</code></td>
+                    <td>Check digit 8</td>
+                  </tr>
+                  <tr>
+                    <td><code>223-0001111-5</code></td>
+                    <td>Check digit 5</td>
+                  </tr>
+                  <tr>
+                    <td><code>031-0123456-9</code></td>
+                    <td>Check digit 9</td>
+                  </tr>
+                  <tr>
+                    <td><code>999-9999999-0</code></td>
+                    <td>Check digit 0</td>
+                  </tr>
+                  <tr>
+                    <td><code>100-0000001-7</code></td>
+                    <td>Check digit 7</td>
+                  </tr>
+                  <tr>
+                    <td><code>101-0101010-5</code></td>
+                    <td>Alternating digits</td>
+                  </tr>
+                  <tr>
+                    <td><code>0-1100210697</code></td>
+                    <td>Hyphen outside the canonical positions still strips to 11 digits</td>
+                  </tr>
+                  <tr>
+                    <td><code>011--0021069-7</code></td>
+                    <td>Double hyphens that still strip to 11 digits</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Invalid</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Document</th>
+                    <th scope="col">Why it is rejected</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>011-0021069-8</code></td>
+                    <td>Wrong check digit</td>
+                  </tr>
+                  <tr>
+                    <td><code>01100210698</code></td>
+                    <td>Wrong check digit, no hyphens</td>
+                  </tr>
+                  <tr>
+                    <td><code>000-0000000-0</code></td>
+                    <td>Prefix <code>000</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>00000000000</code></td>
+                    <td>Prefix <code>000</code>, no hyphens</td>
+                  </tr>
+                  <tr>
+                    <td><code>0110021069</code></td>
+                    <td>10 digits</td>
+                  </tr>
+                  <tr>
+                    <td><code>011002106977</code></td>
+                    <td>12 digits</td>
+                  </tr>
+                  <tr>
+                    <td><code>011 0021069 7</code></td>
+                    <td>Spaces instead of hyphens</td>
+                  </tr>
+                  <tr>
+                    <td><code>011.0021069.7</code></td>
+                    <td>Dots as separators</td>
+                  </tr>
+                  <tr>
+                    <td><code>a1100210697</code></td>
+                    <td>Letter in the body</td>
+                  </tr>
+                  <tr>
+                    <td><code>0110021069a</code></td>
+                    <td>Letter as the check digit</td>
+                  </tr>
+                  <tr>
+                    <td><code>11111111111</code></td>
+                    <td>Check digit does not match</td>
+                  </tr>
+                  <tr>
+                    <td><code>001-0000000-0</code></td>
+                    <td>Prefix <code>001</code> with the wrong check digit</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p>
+          The tests also reject an empty string, leading or trailing spaces,
+          a trailing newline, a plus sign, fullwidth digits, Unicode hyphens,
+          and a value made only of hyphens.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap pager">
+        <a class="btn btn-ghost" href="./">All countries</a>
+        <a class="btn btn-solid" href="el-salvador.html">El Salvador documentation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Document Validation · MIT · PHP 8.4+</p>
+      <p>
+        <a href="../">Home</a>
+        ·
+        <a href="./">Countries</a>
+        ·
+        <a href="https://github.com/KiritoXD01/document-validation">Repository</a>
+        ·
+        <a href="https://github.com/KiritoXD01/document-validation/blob/master/README.md">README</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

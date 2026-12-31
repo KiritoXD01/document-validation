@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supported countries — Document Validation</title>
+  <meta name="description" content="Countries available in Document Validation: Dominican Republic cédula and El Salvador DUI. Each country has documentation and examples.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">DV</span>
+        <span class="brand-text">
+          <strong>Document Validation</strong>
+          <span>PHP library</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Documentation">
+        <a href="../">Home</a>
+        <a href="./" aria-current="page">Countries</a>
+        <a href="../#install">Install</a>
+        <a href="../#api">API</a>
+        <a href="../#tests">Tests</a>
+        <a href="../#contributing">Contributing</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="https://github.com/KiritoXD01/document-validation">GitHub</a>
+        <a class="btn btn-solid" href="https://github.com/KiritoXD01/document-validation/releases/tag/v2.0.0">v2.0.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="../">Home</a> · Countries</p>
+        <p class="eyebrow">Supported countries</p>
+        <h1>Countries available in this library.</h1>
+        <p class="lede">
+          Document Validation supports the countries listed in the <code>Country</code> enum.
+          Today those countries are the Dominican Republic and El Salvador.
+          Each country has its own page with the official document name, accepted formats,
+          hyphen rules, validity checks, PHP examples, and values from the test suite.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="country-grid">
+          <a class="panel country-card" href="dominican-republic.html">
+            <p class="card-label">DO · Country::DominicanRepublic</p>
+            <h2>Dominican Republic</h2>
+            <p>República Dominicana</p>
+            <p>Official document: <strong>cédula</strong> (identity and electoral card).</p>
+            <p>Accepted as <code>XXX-XXXXXXX-X</code> or as 11 digits. Hyphens are optional and are removed before validation.</p>
+            <span class="card-link">Open Dominican Republic documentation</span>
+          </a>
+
+          <a class="panel country-card" href="el-salvador.html">
+            <p class="card-label">SV · Country::ElSalvador</p>
+            <h2>El Salvador</h2>
+            <p>El Salvador</p>
+            <p>Official document: <strong>DUI</strong> (Documento Único de Identidad).</p>
+            <p>Accepted as <code>XXXXXXXX-X</code> or as 9 digits. The hyphen is optional only in the standard position.</p>
+            <span class="card-link">Open El Salvador documentation</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>How to validate a document</h2>
+        <p class="section-intro">
+          Pass a <code>Country</code> case and the document string. Invalid input returns <code>false</code>.
+          Validators do not throw for malformed documents.
+        </p>
+        <div class="code-block code-block-lg">
+          <pre><code>&lt;?php
+
+use KiritoXD01\DocumentValidation\Country;
+use KiritoXD01\DocumentValidation\DocumentValidation;
+
+DocumentValidation::validate(Country::DominicanRepublic, '011-0021069-7');
+// true
+
+DocumentValidation::validate(Country::ElSalvador, '00016297-5');
+// true</code></pre>
+        </div>
+        <p>See the <a href="../#api">public API</a> on the home page, or open a country page for the full documentation of that document.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Document Validation · MIT · PHP 8.4+</p>
+      <p>
+        <a href="../">Home</a>
+        ·
+        <a href="./">Countries</a>
+        ·
+        <a href="https://github.com/KiritoXD01/document-validation">Repository</a>
+        ·
+        <a href="https://github.com/KiritoXD01/document-validation/blob/master/README.md">README</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

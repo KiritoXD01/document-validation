@@ -166,6 +166,11 @@ code {
   color: var(--ink);
 }
 
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .header-actions {
   display: flex;
   gap: 8px;
@@ -500,6 +505,124 @@ td:first-child {
   font-weight: 700;
 }
 
+.page-hero {
+  padding: 48px 0 12px;
+}
+
+.page-hero h1 {
+  max-width: 18ch;
+}
+
+.crumb {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.9rem;
+}
+
+.crumb a {
+  text-decoration: none;
+}
+
+.crumb a:hover {
+  text-decoration: underline;
+}
+
+.country-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.country-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.country-card h2,
+.country-card h3 {
+  margin: 0;
+}
+
+.country-card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.country-card .card-link {
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--accent-dark);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.country-card:hover,
+.country-card:focus-visible {
+  border-color: var(--navy);
+}
+
+.meta-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 24px 0 0;
+}
+
+.meta-grid .panel p {
+  margin: 0;
+}
+
+.example-split {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  margin-top: 20px;
+}
+
+.example-split > *,
+.country-grid > *,
+.meta-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.example-split table {
+  min-width: 0;
+}
+
+.example-split td:first-child {
+  width: auto;
+  white-space: normal;
+}
+
+.example-split h3 {
+  margin-bottom: 10px;
+}
+
+.status-ok {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.status-bad {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
 .site-footer {
   padding: 28px 0 40px;
   color: var(--ink-soft);
@@ -521,7 +644,9 @@ td:first-child {
 @media (max-width: 920px) {
   .hero-grid,
   .req-grid,
-  .split {
+  .split,
+  .country-grid,
+  .meta-grid {
     grid-template-columns: 1fr;
   }
 
@@ -564,6 +689,14 @@ td:first-child {
 
   .hero {
     padding-top: 36px;
+  }
+
+  .page-hero {
+    padding-top: 28px;
+  }
+
+  .page-hero h1 {
+    max-width: none;
   }
 
   .header-inner {

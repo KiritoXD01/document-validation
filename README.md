@@ -11,6 +11,12 @@ The El Salvador DUI check-digit rule is the widely used community modulo-10 algo
 
 Documentation: [https://kiritoxd01.github.io/document-validation/](https://kiritoxd01.github.io/document-validation/)
 
+Country documentation:
+
+- [All supported countries](https://kiritoxd01.github.io/document-validation/countries/) ([source](docs/countries/index.html))
+- [Dominican Republic cédula](https://kiritoxd01.github.io/document-validation/countries/dominican-republic.html) ([source](docs/countries/dominican-republic.html))
+- [El Salvador DUI](https://kiritoxd01.github.io/document-validation/countries/el-salvador.html) ([source](docs/countries/el-salvador.html))
+
 ## Requirements
 
 - PHP 8.4 or newer
