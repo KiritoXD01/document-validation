@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KiritoXD01\DocumentValidation;
 
 use KiritoXD01\DocumentValidation\Validator\DominicanRepublicNationalIdValidator;
+use KiritoXD01\DocumentValidation\Validator\ElSalvadorDuiValidator;
 
 /**
  * Countries supported by the library.
@@ -17,6 +18,7 @@ use KiritoXD01\DocumentValidation\Validator\DominicanRepublicNationalIdValidator
 enum Country: string
 {
     case DominicanRepublic = 'DO';
+    case ElSalvador = 'SV';
 
     public function isoCode(): string
     {
@@ -27,6 +29,7 @@ enum Country: string
     {
         return match ($this) {
             self::DominicanRepublic => 'República Dominicana',
+            self::ElSalvador => 'El Salvador',
         };
     }
 
@@ -34,6 +37,7 @@ enum Country: string
     {
         return match ($this) {
             self::DominicanRepublic => new DominicanRepublicNationalIdValidator(),
+            self::ElSalvador => new ElSalvadorDuiValidator(),
         };
     }
 
