@@ -1,55 +1,26 @@
 <?php
 
+declare(strict_types=1);
+
 namespace KiritoXD01\DocumentValidation;
 
-class DocumentValidation
+final class DocumentValidation
 {
-    /**
-     * Valida que la cedula ingresada sea valida
-     * @param string $ced cedula en formato xxx-xxxxxxx-x
-     * @return boolean
-     */
-    public static function validaCedula(string $ced) : bool
+    public static function for(Country $country): DocumentValidator
     {
-        $c            = str_replace("-", "", $ced);
-        $cedula       = substr($c, 0,  - 1);
-        $verificador  = substr($c, - 1, 1);
-        $suma         = 0;
-        
-        if (strlen($c) != 11) {
-            return false;
-        }
-       
-        for ($i = 0; $i < strlen($cedula); $i++) {
+        return $country->validator();
+    }
 
-            $mod = "";
-
-            if (($i % 2) == 0) {
-                $mod = 1;
-            } else {
-                $mod = 2;
-            }
-
-            $res = substr($cedula, $i, 1) * $mod;
-
-            if ($res > 9) {
-                $res = (string) $res;
-                $uno = substr($res, 0, 1);
-                $dos = substr($res, 1, 1);
-              
-                $res = $uno + $dos;
-            }
-
-            $suma += $res;
-
-        }
-        
-        $el_numero = (10 - ($suma % 10)) % 10;
-
-        if ($el_numero == $verificador && substr($cedula, 0, 3) != "000") {
-            return true;
-        } else {
-            return false;
-        }
+    /**
+     * Valida una cédula de República Dominicana.
+     *
+     * Se conserva por compatibilidad. La API recomendada es
+     * DocumentValidation::for(Country::DominicanRepublic)->isValid().
+     *
+     * @param string $ced cédula en formato xxx-xxxxxxx-x o 11 dígitos
+     */
+    public static function validaCedula(string $ced): bool
+    {
+        return self::for(Country::DominicanRepublic)->isValid($ced);
     }
 }
