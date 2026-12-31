@@ -81,3 +81,11 @@ composer test
 ```
 
 `composer test` runs PHPUnit. Tests live in `tests/` and cover the Dominican Republic national ID, including edge cases.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+This library is released under the [MIT License](LICENSE).
