@@ -4,6 +4,8 @@ PHP library for validating national identity documents. The only country support
 
 The Dominican check-digit algorithm is based on [this gist](https://gist.github.com/raylinanthony/1e1628b652f38cb8ae517f9da39531a2) by [Raylin Anthony](https://github.com/raylinanthony).
 
+Documentation: [https://kiritoxd01.github.io/document-validation/](https://kiritoxd01.github.io/document-validation/)
+
 ## Requirements
 
 - PHP 8.4 or newer
