@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Document Validation — PHP library for national identity documents</title>
-  <meta name="description" content="PHP 8.4 library for validating national identity documents. Install with Composer, validate a Dominican cédula, run tests, and add a country.">
+  <meta name="description" content="PHP 8.4 library for validating national identity documents. Install with Composer, validate a Dominican cédula or an El Salvador DUI, run tests, and add a country.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -28,7 +28,7 @@
       <nav id="site-nav" class="site-nav" aria-label="Documentation">
         <a href="#install">Install</a>
         <a href="#api">API</a>
-        <a href="#example">Example</a>
+        <a href="#example">Examples</a>
         <a href="#tests">Tests</a>
         <a href="#add-country">Add a country</a>
         <a href="#contributing">Contributing</a>
@@ -50,10 +50,10 @@
           <h1>Validate national identity documents in PHP.</h1>
           <p class="lede">
             Document Validation checks a document against the rules of a supported country.
-            Today that country is the Dominican Republic. The official document is the
-            <strong>cédula</strong> (identity and electoral card). Hyphens are
-            optional: a document may be written as <code>XXX-XXXXXXX-X</code>
-            or as 11 digits.
+            The Dominican Republic uses the <strong>cédula</strong> (identity and electoral card).
+            Hyphens are optional: a document may be written as <code>XXX-XXXXXXX-X</code>
+            or as 11 digits. El Salvador uses the <strong>DUI</strong>, accepted as
+            <code>XXXXXXXX-X</code> or as 9 digits.
           </p>
           <div class="hero-actions">
             <a class="btn btn-solid" href="#install">Get started</a>
@@ -62,7 +62,7 @@
           </div>
           <ul class="hero-meta">
             <li>Composer: <code>kiritoxd01/document-validation</code></li>
-            <li>Current country: <code>Country::DominicanRepublic</code></li>
+            <li>Current countries: <code>Country::DominicanRepublic</code>, <code>Country::ElSalvador</code></li>
             <li>Invalid input returns <code>false</code></li>
           </ul>
         </div>
@@ -93,8 +93,8 @@
             <p>Install the package from Packagist. The library itself has no runtime dependencies beyond PHP.</p>
           </article>
           <article class="panel">
-            <h3>One country today</h3>
-            <p>Only the Dominican Republic is included. New countries are added through the <code>Country</code> enum, not a second public entry point.</p>
+            <h3>Two countries today</h3>
+            <p>The Dominican Republic and El Salvador are included. New countries are added through the <code>Country</code> enum, not a second public entry point.</p>
           </article>
         </div>
       </div>
@@ -141,7 +141,7 @@
             <tbody>
               <tr>
                 <td><code>Country</code></td>
-                <td>Backed enum of supported countries. Current case: <code>Country::DominicanRepublic</code> (<code>DO</code>).</td>
+                <td>Backed enum of supported countries. Current cases: <code>Country::DominicanRepublic</code> (<code>DO</code>) and <code>Country::ElSalvador</code> (<code>SV</code>).</td>
               </tr>
               <tr>
                 <td><code>Country::isoCode()</code></td>
@@ -149,7 +149,7 @@
               </tr>
               <tr>
                 <td><code>Country::nativeName()</code></td>
-                <td>Official country name. For the Dominican Republic this is <code>República Dominicana</code>.</td>
+                <td>Official country name. For the Dominican Republic this is <code>República Dominicana</code>. For El Salvador this is <code>El Salvador</code>.</td>
               </tr>
               <tr>
                 <td><code>Country::validator()</code></td>
@@ -232,6 +232,65 @@ Country::DominicanRepublic-&gt;isoCode();
       </div>
     </section>
 
+    <section id="example-sv" class="section">
+      <div class="wrap">
+        <h2>El Salvador example</h2>
+        <p class="section-intro">
+          The DUI check-digit rule is the widely used community modulo-10
+          algorithm documented in
+          <a href="https://gist.github.com/gmelendezcr/3609421">this gist</a>
+          by <a href="https://github.com/gmelendezcr">gmelendezcr</a>,
+          which corrects the earlier
+          <a href="https://gist.github.com/jrmoran/1321329">jrmoran gist</a>
+          so that a check digit of 0 is accepted. The same weights appear in
+          the <a href="https://github.com/avalon-tech/idsv-js">idsv-js</a>
+          source. RNPN does not publish the formula as an official specification.
+        </p>
+
+        <div class="code-block code-block-lg">
+          <pre><code>&lt;?php
+
+use KiritoXD01\DocumentValidation\Country;
+use KiritoXD01\DocumentValidation\DocumentValidation;
+
+$dui = '00016297-5';
+
+Country::ElSalvador-&gt;isValidDocument($dui);
+// true
+
+DocumentValidation::validate(Country::ElSalvador, $dui);
+// true
+
+DocumentValidation::forCountry(Country::ElSalvador)-&gt;isValid('000162975');
+// true
+
+Country::ElSalvador-&gt;nativeName();
+// El Salvador
+
+Country::ElSalvador-&gt;isoCode();
+// SV</code></pre>
+        </div>
+
+        <h3>When a DUI is valid</h3>
+        <p>
+          A DUI is accepted as <code>XXXXXXXX-X</code> or as 9 digits.
+          The single hyphen in the standard position is optional. When it is
+          present, it is removed before validation. Other hyphen positions,
+          extra hyphens, spaces, and other separators are rejected.
+        </p>
+        <p>An El Salvador DUI is valid when:</p>
+        <ul class="rule-list">
+          <li>it is 9 digits, or 8 digits, a hyphen, and 1 digit</li>
+          <li>the last digit matches the check digit of the first 8 digits</li>
+        </ul>
+        <p>
+          The 8 body digits are weighted <code>9, 8, 7, 6, 5, 4, 3, 2</code>
+          from left to right. The check digit is
+          <code>(10 - (sum % 10)) % 10</code>.
+        </p>
+      </div>
+    </section>
+
     <section id="tests" class="section">
       <div class="wrap split">
         <div>
@@ -254,7 +313,7 @@ composer test</code></pre>
           <h3>What the suite covers</h3>
           <p>
             <code>composer test</code> runs PHPUnit. Tests live in <code>tests/</code>
-            and cover the Dominican Republic national ID, including edge cases.
+            and cover the Dominican Republic national ID and the El Salvador DUI, including edge cases.
           </p>
           <p>
             Any change that affects validation behavior needs tests.
@@ -286,7 +345,7 @@ composer test</code></pre>
             <span>Add tests for valid documents, invalid documents, and malformed input.</span>
           </li>
         </ol>
-        <p>No other country is included yet.</p>
+        <p>The Dominican Republic and El Salvador are included today.</p>
       </div>
     </section>
 
